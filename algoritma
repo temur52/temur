@@ -1,0 +1,72 @@
+#include <stdio.h>
+
+int ikiliArama(int dizi[], int boyut, int aranan, int *adimSayisi) {
+    int baslangic = 0;
+    int bitis = boyut - 1;
+    *adimSayisi = 0;
+
+    printf("\nAranan Deger: %d\n", aranan);
+    printf("--------------------------------------------------\n");
+
+    while (baslangic <= bitis) {
+        (*adimSayisi)++;
+        
+        int orta = baslangic + (bitis - baslangic) / 2;
+
+        printf("Adim %d -> Alt Sinir: [%d], Ust Sinir: [%d], Orta Indeks: [%d] (Deger: %d)\n",
+               *adimSayisi, baslangic, bitis, orta, dizi[orta]);
+
+        if (dizi[orta] == aranan) {
+            return orta;
+        }
+
+        if (dizi[orta] < aranan) {
+            printf("   -> %d < %d oldugu icin sol taraf elendi.\n", dizi[orta], aranan);
+            baslangic = orta + 1;
+        }
+        else {
+            printf("   -> %d > %d oldugu icin sag taraf elendi.\n", dizi[orta], aranan);
+            bitis = orta - 1;
+        }
+    }
+
+    return -1;
+}
+
+void testCalistir(int testNo, int dizi[], int boyut, int aranan) {
+    int adim = 0;
+    printf("\n==================== TEST %d ====================", testNo);
+    int sonuc = ikiliArama(dizi, boyut, aranan, &adim);
+
+    if (sonuc != -1) {
+        printf("SONUC: %d degeri %d. indekste bulundu! (Toplam Adim: %d)\n", aranan, sonuc, adim);
+    } else {
+        printf("SONUC: %d degeri dizide bulunamadi! (Toplam Adim: %d)\n", aranan, adim);
+    }
+}
+
+int main() {
+    int siraliDizi[] = {4, 11, 18, 23, 29, 35, 42, 50, 58, 64, 71, 79, 85, 92, 99};
+    int boyut = sizeof(siraliDizi) / sizeof(siraliDizi[0]);
+
+    printf("Kullanilan Sirali Dizi (Boyut: %d):\n", boyut);
+    for (int i = 0; i < boyut; i++) {
+        printf("[%d]:%d  ", i, siraliDizi[i]);
+    }
+    printf("\n");
+
+    testCalistir(1, siraliDizi, boyut, 79);
+
+    testCalistir(2, siraliDizi, boyut, 4);
+
+    testCalistir(3, siraliDizi, boyut, 60);
+
+    int kullaniciDegeri;
+    printf("\n==================================================\n");
+    printf("Canli Test - Dizide aramak istediginiz sayiyi girin: ");
+    if (scanf("%d", &kullaniciDegeri) == 1) {
+        testCalistir(4, siraliDizi, boyut, kullaniciDegeri);
+    }
+
+    return 0;
+}
